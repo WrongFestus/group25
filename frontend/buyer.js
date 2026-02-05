@@ -18,7 +18,7 @@ async function searchPart() {
     for (const block of chain) {
       for (const tx of block.transactions || []) {
         if (tx.serialNumber === serial) {
-          found = tx; // keep latest occurrence
+          found = tx; 
         }
       }
     }
