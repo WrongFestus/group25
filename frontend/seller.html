@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Seller Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h2>Seller Dashboard</h2>
+      <p>Register parts • View pending requests • Approve transfers</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h3>Register Car Part</h3>
+      <div class="form-row">
+        <input id="regSerial" placeholder="Serial Number">
+        <input id="regLocation" placeholder="Current Location">
+      </div>
+      <div class="form-row" style="margin-top:12px;">
+        <input id="regOwner" placeholder="Owner Name (Seller name)">
+        <button class="btn btn-primary" onclick="registerPart()">Register Part</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Pending Requests</h3>
+      <div id="requests" class="request-list"></div>
+    </div>
+
+  <script src="app.js" defer></script>
+</body>

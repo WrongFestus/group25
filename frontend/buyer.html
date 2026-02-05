@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buyer Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Buyer – Search Car Parts</h1>
+
+<section>
+  <input id="searchSerial" placeholder="Enter Serial Number">
+  <button onclick="searchPart()">Search</button>
+</section>
+
+<section>
+  <h2>Part Details</h2>
+  <pre id="partResult"></pre>
+</section>
+
+<section>
+  <h2>Request Ownership</h2>
+  <input id="requestSerial" placeholder="Serial Number">
+  <input id="buyerName" placeholder="Your Name">
+  <button onclick="requestPart()">Request Part</button>
+</section>
+
+<script src="buyer.js" defer></script>
+</body>
+</html>
