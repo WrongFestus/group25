@@ -1,7 +1,5 @@
 const API_URL = "http://localhost:3000";
-/**
- * Track car part location
- */
+
 async function trackPart() {
   const serialNumber = document.getElementById("trackSerial").value;
   const location = document.getElementById("trackLocation").value;
@@ -22,9 +20,7 @@ async function trackPart() {
   loadChain();
 }
 
-/**
- * Transfer ownership
- */
+
 async function transferOwnership() {
   const serialNumber = document.getElementById("transferSerial").value;
   const newOwner = document.getElementById("newOwner").value;
@@ -71,7 +67,6 @@ async function approveTransfer() {
   const newOwner = document.getElementById("approveBuyer")?.value;
   const deliveryLocation = document.getElementById("deliveryLocation")?.value;
 
-  // current owner is the seller (same as regOwner field, or set it explicitly)
   const currentOwner = document.getElementById("regOwner")?.value;
 
   if (!serialNumber || !newOwner || !deliveryLocation || !currentOwner) {
@@ -94,7 +89,6 @@ async function approveTransfer() {
   alert(data.message || data.error || "Transfer done");
 }
 
-// ✅ Load pending requests and render with accept buttons
 async function loadRequests() {
   const wrap = document.getElementById("requests");
   if (!wrap) return;
@@ -128,7 +122,6 @@ async function loadRequests() {
 
 }
 
-// ✅ Accept button triggers transfer immediately
 async function acceptRequest(serialNumber, buyer, deliveryInputId) {
   const deliveryLocation = document.getElementById(deliveryInputId).value;
 
@@ -150,9 +143,6 @@ async function acceptRequest(serialNumber, buyer, deliveryInputId) {
   loadChain();
 }
 
-/**
- * Load blockchain data
- */
 async function loadChain() {
   const res = await fetch(`${API_URL}/chain`);
   const chain = await res.json();
@@ -167,7 +157,6 @@ loadChain();
 
 setInterval(loadRequests, 30000);
 
-// Load blockchain on page load
 if (document.getElementById("output")) {
   loadChain();
 }

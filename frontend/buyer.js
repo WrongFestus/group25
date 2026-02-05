@@ -1,6 +1,5 @@
 const API_URL = "http://localhost:3000";
 
-// 🔍 Search for a part in the blockchain
 async function searchPart() {
   const serial = document.getElementById("searchSerial")?.value;
   const output = document.getElementById("partResult");
@@ -34,7 +33,7 @@ async function searchPart() {
   }
 }
 
-// 📦 Request ownership transfer
+// Request ownership transfer
 async function requestPart() {
   const serialNumber = document.getElementById("requestSerial")?.value;
   const buyer = document.getElementById("buyerName")?.value;
@@ -53,4 +52,3 @@ async function requestPart() {
   const data = await res.json();
   alert(data.message || data.error || "Request sent");
 }
-// 🔄 Transfer ownership

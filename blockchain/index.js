@@ -9,7 +9,6 @@ const carChain = new Blockchain();
 app.use(cors());
 app.use(express.json());
 
-// Add new car part location 
 app.post("/track", (req, res) => {
   const { serialNumber, location } = req.body; 
 
@@ -61,9 +60,6 @@ app.post("/transfer", (req, res) => {
   }
 });
 
-
-
-// Register part (Seller)
 app.post("/register", (req, res) => {
   const { serialNumber, owner, location } = req.body;
   try {
@@ -75,7 +71,6 @@ app.post("/register", (req, res) => {
   }
 });
 
-// Request part (Buyer)
 app.post("/request", (req, res) => {
   const { serialNumber, buyer } = req.body;
   carChain.requestPart(serialNumber, buyer);
@@ -83,12 +78,10 @@ app.post("/request", (req, res) => {
   res.json({ message: "Purchase request sent" });
 });
 
-// Get pending requests (Seller)
 app.get("/requests", (req, res) => {
   res.json(carChain.getPendingRequests());
 });
 
-// Approve request + transfer ownership (Seller)
 app.post("/approve", (req, res) => {
   try {
     const { serialNumber, buyer, deliveryLocation } = req.body;
@@ -109,11 +102,12 @@ app.post("/approve", (req, res) => {
   }
 });
 
-// View blockchain
 app.get("/chain", (req, res) => {
   res.json(carChain.chain);
 });
 
-app.listen(3000, () => {
-  console.log("🚗 Car Part Blockchain running on http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`🚗 Car Part Blockchain running on port ${PORT}`);
 });

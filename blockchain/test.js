@@ -2,7 +2,6 @@ const Blockchain = require("./blockchain");
 
 const carChain = new Blockchain();
 
-// Register car parts
 carChain.createNewTransaction(
   "ENG-001-A",
   "Toyota Factory",
@@ -15,7 +14,6 @@ carChain.createNewTransaction(
   "Germany"
 );
 
-// Mine block
 let previousBlock = carChain.getLastBlock();
 let nonce = carChain.proofOfWork(
   previousBlock.hash,
@@ -37,7 +35,6 @@ carChain.createNewTransaction(
   "Lagos, Nigeria"
 );
 
-// Mine again
 previousBlock = carChain.getLastBlock();
 nonce = carChain.proofOfWork(
   previousBlock.hash,
@@ -52,5 +49,4 @@ hash = carChain.hashBlock(
 
 carChain.createNewBlock(nonce, previousBlock.hash, hash);
 
-// View blockchain
 console.log(JSON.stringify(carChain, null, 2));

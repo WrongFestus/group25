@@ -5,7 +5,7 @@ class Blockchain {
   constructor() {
     this.chain = [this.createGenesisBlock()];
     this.pendingTransactions = [];
-    this.partOwners = {};// serialNumber → owner
+    this.partOwners = {};
     this.pendingRequests = []; 
   }
 
@@ -35,7 +35,6 @@ class Blockchain {
   }
 
   requestPart(serialNumber, buyer) {
-    // store pending request
     this.pendingRequests.push({
       serialNumber,
       buyer,
@@ -60,16 +59,13 @@ class Blockchain {
     const currentOwner = this.partOwners[serialNumber];
     if (!currentOwner) throw new Error("Part not registered");
 
-    // ensure this request exists
     const idx = this.pendingRequests.findIndex(
       r => r.serialNumber === serialNumber && r.buyer === buyer
     );
     if (idx === -1) throw new Error("Request not found");
 
-    // perform transfer
     this.transferOwnership(serialNumber, currentOwner, buyer, deliveryLocation);
 
-    // remove request after approval
     this.pendingRequests.splice(idx, 1);
   }
 
