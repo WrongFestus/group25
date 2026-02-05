@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const API_URL = "https://sparepartsystem.onrender.com";
 
 async function trackPart() {
   const serialNumber = document.getElementById("trackSerial").value;
